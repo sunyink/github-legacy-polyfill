@@ -1,0 +1,19 @@
+{
+    "manifest_version": 3,
+    "name": "GitHub Legacy Browser Polyfill",
+    "version": "1.0.0",
+    "description": "Restores the JavaScript built-ins github.com stopped polyfilling in December 2026, so GitHub works again on older Chromium browsers.",
+    "content_scripts": [
+        {
+            "matches": [
+                "https://*.github.com/*"
+            ],
+            "js": [
+                "polyfills.js"
+            ],
+            "run_at": "document_start",
+            "world": "MAIN",
+            "all_frames": true
+        }
+    ]
+}
